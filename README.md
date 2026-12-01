@@ -1,46 +1,68 @@
 # Progressive Investment Research
 
-> 推荐安装入口：[`AlphaMao_Skills/skills/progressive-investment-research`](https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/progressive-investment-research)
+**将持续性的行业、公司与技术研究维护为可恢复、可审计、可持续迭代的认知模型（Dossier Agent Skill）。**
 
-把长期研究维护成一个可恢复、可审计、可持续更新的 `dossier`。
+MIT License · Agent Skill (`SKILL.md`) · Python 校验脚本
 
-很多研究不是一次性报告，而是一个会持续变化的判断系统。今天读一份材料，明天补几个数字，下周发现原来的假设有冲突。如果这些变化只散落在聊天记录和临时文档里，下一次接续时就会重新迷路。
+## 为什么有用
 
-这个 Skill 的目标是把研究对象维护成一个 Current Model：当前怎么看、知道什么、不知道什么、哪里有冲突、下一步最值得验证什么。
+真实的投资研究不是写完即弃的一次性长文，而是一个持续演化的判断系统：今天吸收一份年报，下周发现产业链调研与原假设冲突，下个月需要回看当初为什么做这个判断。如果研究只散落在聊天记录和零散文档里，跨轮次接续必然丢失上下文与口径。
 
-## 适合
+本 Skill 将研究对象沉淀为一个结构化的轻量 `dossier`，核心产物是人类可直接恢复的 **`Current Model`**——清晰回答：**当前怎么看、知道什么、不知道什么、哪里有冲突、下一步最值得验证什么。**
 
-- 投资研究、行业研究、公司研究、技术主题研究
-- 把零散材料吸收到同一个研究模型里
-- 需要长期跟踪开放问题、数字、假设和判断变化
-- 多轮研究后希望快速恢复状态，而不是从头读聊天记录
-
-## 怎么触发
-
-```text
-研究一下这个行业
-继续这个 dossier
-更新 Current Model
-把这批材料吸收到模型里
-现在这个研究对象是什么状态
+```mermaid
+flowchart LR
+    IN["新材料 / 财报 / 调研纪要"] --> ABS["增量吸收与事实核对"]
+    ABS --> CM["current-synthesis.md<br/>Current Model（人类恢复入口）"]
+    ABS --> MOD["modules/ &amp; models/<br/>证据模块与可复算轻量模型"]
+    MOD --> REG["important-signals-assumptions.md<br/>P0/P1 核心信号与假设单一索引"]
+    ABS --> OQ["open-questions.md<br/>待验证清单与反证条件"]
+    ABS --> LOG["update-log.md<br/>判断演变日志"]
 ```
 
-## 安装
+## 核心防幻觉与工程边界（Design Guardrails）
 
-在支持 `SKILL.md` 的 Agent 中说：
+1. **数字与计算模型是一等事实源**：关键财务/经营数字禁止只压缩成模糊文字，必须标明来源类型（公司披露 / 公开数据 / 估算 / Agent 推断）与复核状态；依赖公式或传导链的判断独立沉淀在 `models/` 中暴露假设与反证条件。
+2. **核心信号与假设单一事实源**：`modules/important-signals-assumptions.md` 仅作为 P0/P1 核心信号索引层，强制引用源文件的 `row_id` 或稳定小节名，严禁创造第二套数字口径。
+3. **零黑盒阶段汇报与结构校验**：每轮实质研究更新后输出完整 `Stage Research Report`（无需翻阅零散 Markdown 即可核查推理、证据边界与文件改动），并可通过 `scripts/validate_dossier.py` 做结构完整性检验。
+
+## 核心目录结构
 
 ```text
-帮我安装这个 skill：https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/progressive-investment-research
+dossier/
+├── context.md            # 冷启动接续入口与写入确认边界
+├── current-synthesis.md  # Current Model（人类第一入口）
+├── model-map.md          # 研究边界、分析轴、模块地图
+├── open-questions.md     # 开放问题、追踪清单与已关闭问题
+├── update-log.md         # 模型判断变化历史
+├── modules/              # 证据模块与 P0/P1 核心信号假设注册表
+└── models/               # 公式、参数、情景与可复算推理
 ```
 
-## 小红书讲解
+## 快速开始
 
-我用 Skill 搭了个持续更新的投研工作区
+### 作为 Agent Skill 安装
 
-<http://xhslink.com/o/4GUbrB6dvLr>
+在支持 `SKILL.md` 的 Agent 宿主中安装本仓库，随后用自然语言即可启动或接续研究：
 
-## 完整合集
+```text
+初始化一个 dossier 研究 [目标公司/赛道]
+把这批财报与纪要吸收到 Current Model 里
+现在这个研究对象有哪些未解决的核心分歧与反证条件？
+```
 
-更多 Alpha Mao 开源 Skills 见：
+### 使用内置脚手架与校验工具
 
-https://github.com/AlphaMao1/AlphaMao_Skills
+```bash
+# 初始化空白 dossier 骨架
+python scripts/scaffold_dossier.py --target ./my-dossier
+
+# 校验 dossier 结构、索引与链接一致性
+python scripts/validate_dossier.py ./my-dossier
+```
+
+仓库内附带完整的公开行业样例 [`fixtures/ai-industry-chain-mini/`](./fixtures/ai-industry-chain-mini/) 供参考。
+
+---
+
+Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · Released under the [MIT License](LICENSE).
