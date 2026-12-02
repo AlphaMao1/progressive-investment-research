@@ -2,89 +2,90 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Maintain ongoing company, sector, and technology research as a recoverable, auditable, cumulative cognitive model (`dossier` Agent Skill).**
+**Stop treating AI investment research as one-shot reports — maintain a rolling company & sector dossier that evolves as new filings and notes arrive.**
 
-MIT License · Agent Skill (`SKILL.md`) · Python Validation Scripts
+> **Maintenance Note:** This repository is an earlier Skill-only workflow kept on light maintenance as a lightweight Markdown reference. If you want a full workbench that keeps your evolving research thesis and operating assumptions in sync, check out **[research-studio](https://github.com/AlphaMao1/research-studio)** ([Live Sandbox Demo](https://research-studio-856206696998.us-central1.run.app)).
 
-## Why It Matters
+## Why "Progressive"?
 
-Real fundamental research is never a one-off report — it is an evolving judgment system. You read an annual filing today, encounter conflicting channel checks next week, and revisit your original thesis a month later. When updates scatter across chat logs and ad-hoc notes, context and definitions inevitably drift.
+Most AI research workflows are one-shot: you ask for a company deep dive, get a long memo, and when new earnings or channel checks arrive two weeks later, the whole conversation is gone and you start over.
 
-This skill structures ongoing work into a lightweight **`dossier`** centered on a human-recoverable **`Current Model`** answering five questions at a glance: **what we currently believe, what we know, what we do not know, where evidence conflicts, and what to verify next.**
+Real fundamental investing doesn't work like that — it is **rolling and cumulative**. You read a filing today, hear something conflicting from an industry call next week, and revisit your thesis a quarter later.
+
+**Progressive Investment Research** gives your AI agent a structured plain-text workspace (`dossier/`) so your research actually accumulates across sessions:
+
+- **Pick up right where you left off** — `current-synthesis.md` always gives you a clean one-page snapshot of what you currently believe, what you know, where evidence conflicts, and what to check next.
+- **Keep a clear trail of how your view changed** — every new batch of filings or notes updates the workspace cleanly and logs *why* your stance moved in `update-log.md`.
+- **Track open questions & falsifiers** — unanswered questions and thesis-breakers stay front and center instead of getting buried in old chat threads.
 
 ```mermaid
 flowchart LR
-    IN["New Filings / Transcripts / Notes"] --> ABS["Incremental Absorption & Fact Check"]
-    ABS --> CM["current-synthesis.md<br/>Current Model (Human Entry Point)"]
-    ABS --> MOD["modules/ &amp; models/<br/>Evidence Modules &amp; Reproducible Models"]
-    MOD --> REG["important-signals-assumptions.md<br/>Single-Source P0/P1 Signal Registry"]
+    IN["New Filings / Calls / Notes"] --> ABS["Absorb & Fact-Check"]
+    ABS --> CM["current-synthesis.md<br/>Where Our View Stands Today"]
+    ABS --> MOD["modules/ &amp; models/<br/>Evidence &amp; Calculations"]
+    MOD --> REG["important-signals-assumptions.md<br/>Key Signals &amp; Assumptions Index"]
     ABS --> OQ["open-questions.md<br/>Open Questions &amp; Falsifiers"]
-    ABS --> LOG["update-log.md<br/>Judgment Revision Log"]
-```
-
-## Design Guardrails
-
-1. **Numbers & Models as First-Class Facts**: Key operating and financial figures cannot be compressed into vague prose; each number records its source type (filing / public data / estimate / agent inference) and verification state, while formula-dependent judgments live in `models/` with explicit assumptions and falsifiers.
-2. **Single-Source Signal & Assumption Registry**: `modules/important-signals-assumptions.md` acts strictly as an index pointing to canonical `row_id` entries or stable sections — never creating a second competing set of numbers.
-3. **Transparent Stage Reports & Structural Validation**: Every substantive update emits a self-contained `Stage Research Report` (evidence boundaries, reasoning, falsifiers, and exact file diffs) and validates cleanly with `scripts/validate_dossier.py`.
-
-## Core Dossier Layout
-
-```text
-dossier/
-├── context.md            # Cold-start recovery & write-confirmation boundaries
-├── current-synthesis.md  # Current Model (primary human entry point)
-├── model-map.md          # Scope boundaries, analytical axes & module map
-├── open-questions.md     # Open questions, watchlist & closed items
-├── update-log.md         # Chronological judgment changes
-├── modules/              # Evidence modules & P0/P1 signal/assumption registry
-└── models/               # Formulas, parameters, scenarios & reproducible math
+    ABS --> LOG["update-log.md<br/>How Our View Changed"]
 ```
 
 ## Quickstart
 
-### Install as an Agent Skill
-
-Install via `skills.sh` or any `SKILL.md`-compatible agent host:
+Install into Claude Code, Codex, Cursor, or any `SKILL.md`-compatible agent:
 
 ```bash
 npx skills add AlphaMao1/progressive-investment-research
 ```
 
-Then trigger naturally:
+Then talk to your agent naturally:
 
 ```text
 Initialize a research dossier for [company / sector]
-Absorb these filings and notes into our Current Model
-What are our highest-conviction open questions and falsifiers right now?
+Absorb these filings and call notes into our Current Model
+What are our biggest open questions and thesis-breakers right now?
 ```
 
-### Built-In Scaffolding & Validation CLI
+Includes a complete public-sector example in [`fixtures/ai-industry-chain-mini/`](./fixtures/ai-industry-chain-mini/).
+
+---
+
+## For AI Agents & Developers
+
+### Dossier Workspace Layout
+
+```text
+dossier/
+├── context.md            # Cold-start recovery & write-confirmation rules
+├── current-synthesis.md  # Current Model (primary human entry point)
+├── model-map.md          # Scope boundaries, analytical axes & module map
+├── open-questions.md     # Open questions, watchlist & closed items
+├── update-log.md         # Chronological judgment revision log
+├── modules/              # Evidence modules & P0/P1 signal/assumption index
+└── models/               # Formulas, parameters, scenarios & reproducible math
+```
+
+### Protocol Guardrails
+
+1. **Numbers & Models Stay Explicit**: Key operating and financial figures must carry source types (filing / public data / estimate / inference) and verification status rather than getting blurred into prose. Formula-dependent logic lives in `models/` with explicit assumptions and falsifiers.
+2. **Single-Source Signal Registry**: `modules/important-signals-assumptions.md` acts strictly as an index referencing canonical `row_id` entries or stable sections — never duplicating competing numbers.
+3. **Stage Research Reports & Automated Checks**: Every substantive round outputs a self-contained Stage Research Report (evidence boundaries, reasoning, falsifiers, exact file diffs) and passes `scripts/validate_dossier.py`.
+
+### Scaffolding & Validation CLI
+
+Zero external dependencies (Python 3.10+ stdlib only, plain-text Markdown storage):
 
 ```bash
-# Scaffold an empty dossier structure
+# Scaffold an empty dossier workspace
 python scripts/scaffold_dossier.py --target ./my-dossier
 
 # Validate dossier structure, indexes, and internal links
 python scripts/validate_dossier.py ./my-dossier
 ```
 
-Includes a complete public-sector fixture in [`fixtures/ai-industry-chain-mini/`](./fixtures/ai-industry-chain-mini/).
-
-## Comparison & FAQ
-
-| Workflow | Multi-Round Continuity | Single Source of Numbers | Validation |
-| :--- | :--- | :--- | :--- |
-| One-off LLM report | Lost across chat sessions | Numbers drift in prose | None |
-| Unstructured notes | Hard to recover current stance | Conflicting figures scattered | Manual |
-| **Progressive Investment Research** | Human-recoverable `Current Model` + `update-log.md` | Canonical `row_id` signal registry + `models/` | Automated `scripts/validate_dossier.py` |
-
 ### FAQ
 
-- **What kinds of research fit this dossier protocol?** Ongoing public equity coverage, deep-tech sector tracking, and multi-round thesis maintenance where new filings or channel checks arrive over months.
-- **Does it require paid APIs or external databases?** No — everything is stored in plain-text Markdown files with zero-dependency Python scaffolding and validation scripts.
-- **Which agents are supported?** Compatible with Claude Code, OpenAI Codex, Antigravity, Cursor, and any `SKILL.md` host.
+- **Does it require paid APIs or external databases?** No — everything lives in local plain-text Markdown files with zero-dependency Python helper scripts.
+- **How does this relate to `research-studio`?** `progressive-investment-research` is the earlier lightweight Markdown Skill focused on rolling research dossiers; **[research-studio](https://github.com/AlphaMao1/research-studio)** builds on the same fundamental philosophy with a full visual workbench, operating model lab, and sandboxed review workflow.
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · More projects at [github.com/AlphaMao1](https://github.com/AlphaMao1) · Released under the [MIT License](LICENSE).
+Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · More projects at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](LICENSE).
