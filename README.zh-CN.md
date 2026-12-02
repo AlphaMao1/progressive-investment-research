@@ -87,4 +87,4 @@ python scripts/validate_dossier.py ./my-dossier
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md) · Released under the [MIT License](LICENSE).
+隶属 [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](LICENSE)。

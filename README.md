@@ -87,4 +87,4 @@ Includes a complete public-sector fixture in [`fixtures/ai-industry-chain-mini/`
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · Released under the [MIT License](LICENSE).
+Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · More projects at [github.com/AlphaMao1](https://github.com/AlphaMao1) · Released under the [MIT License](LICENSE).
