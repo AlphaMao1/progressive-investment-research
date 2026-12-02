@@ -45,7 +45,13 @@ dossier/
 
 ### Install as an Agent Skill
 
-Install this repository in any `SKILL.md`-compatible agent host and trigger naturally:
+Install via `skills.sh` or any `SKILL.md`-compatible agent host:
+
+```bash
+npx skills add AlphaMao1/progressive-investment-research
+```
+
+Then trigger naturally:
 
 ```text
 Initialize a research dossier for [company / sector]
@@ -64,6 +70,20 @@ python scripts/validate_dossier.py ./my-dossier
 ```
 
 Includes a complete public-sector fixture in [`fixtures/ai-industry-chain-mini/`](./fixtures/ai-industry-chain-mini/).
+
+## Comparison & FAQ
+
+| Workflow | Multi-Round Continuity | Single Source of Numbers | Validation |
+| :--- | :--- | :--- | :--- |
+| One-off LLM report | Lost across chat sessions | Numbers drift in prose | None |
+| Unstructured notes | Hard to recover current stance | Conflicting figures scattered | Manual |
+| **Progressive Investment Research** | Human-recoverable `Current Model` + `update-log.md` | Canonical `row_id` signal registry + `models/` | Automated `scripts/validate_dossier.py` |
+
+### FAQ
+
+- **What kinds of research fit this dossier protocol?** Ongoing public equity coverage, deep-tech sector tracking, and multi-round thesis maintenance where new filings or channel checks arrive over months.
+- **Does it require paid APIs or external databases?** No — everything is stored in plain-text Markdown files with zero-dependency Python scaffolding and validation scripts.
+- **Which agents are supported?** Compatible with Claude Code, OpenAI Codex, Antigravity, Cursor, and any `SKILL.md` host.
 
 ---
 

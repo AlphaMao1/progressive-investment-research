@@ -45,7 +45,13 @@ dossier/
 
 ### 作为 Agent Skill 安装
 
-在支持 `SKILL.md` 的 Agent 宿主中安装本仓库，随后用自然语言即可启动或接续研究：
+通过 `skills.sh` 或任意 `SKILL.md` 宿主安装：
+
+```bash
+npx skills add AlphaMao1/progressive-investment-research
+```
+
+随后用自然语言即可启动或接续研究：
 
 ```text
 初始化一个 dossier 研究 [目标公司/赛道]
@@ -64,6 +70,20 @@ python scripts/validate_dossier.py ./my-dossier
 ```
 
 仓库内附带完整的公开行业样例 [`fixtures/ai-industry-chain-mini/`](./fixtures/ai-industry-chain-mini/) 供参考。
+
+## 对比与常见问题
+
+| 研究方式 | 跨轮次恢复能力 | 核心数字口径 | 结构校验 |
+| :--- | :--- | :--- | :--- |
+| 一次性 AI 长研报 | 换对话即丢上下文 | 口径易在文本中漂移 | 无 |
+| 零散笔记堆砌 | 难以快速看清当前立场 | 冲突数字散落各处 | 纯手工 |
+| **Progressive Investment Research** | 人类一眼可恢复的 `Current Model` + `update-log.md` | `row_id` 单一信号索引 + `models/` | `scripts/validate_dossier.py` 自动校验 |
+
+### 常见问题（FAQ）
+
+- **适合哪些投研场景？** 适合需要跨周、跨季度持续吸收财报、纪要与产业链变化的一/二级公司和赛道研究。
+- **是否依赖付费接口或数据库？** 不依赖，全部以纯文本 Markdown 落盘，自带零依赖 Python 脚手架与校验脚本。
+- **兼容哪些 Agent 宿主？** 支持 Claude Code、OpenAI Codex、Antigravity、Cursor 等所有 `SKILL.md` 宿主。
 
 ---
 

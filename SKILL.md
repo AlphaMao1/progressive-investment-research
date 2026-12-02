@@ -1,6 +1,6 @@
 ---
 name: progressive-investment-research
-description: 构建和维护可累积的研究认知模型。适用于持续投资研究、行业/公司/技术主题研究、独立 Research dossier、Current Model 状态恢复、材料吸收、并行搜索、模型更新、范围拆分合并、promote 到 Obsidian 主知识库前审计，以及用户要求“研究一下/更新模型/现在我们知道什么/把重要成果入库”时使用。
+description: "Maintain cumulative, recoverable investment research dossiers (Current Model, signal registry, falsifiers, update log) across research rounds. 构建和维护可累积的研究认知模型。适用于持续投资研究、行业/公司/技术主题研究、独立 Research dossier、Current Model 状态恢复、材料吸收、并行搜索、模型更新、范围拆分合并、promote 到 Obsidian 主知识库前审计，以及用户要求“研究一下/更新模型/现在我们知道什么/把重要成果入库”时使用。"
 ---
 
 # 累进式投资研究
